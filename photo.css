@@ -1,0 +1,16 @@
+.portrait-image {
+  position: relative;
+  width: 76%;
+  height: 84%;
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: .92;
+  mask-image: linear-gradient(#000 76%, transparent);
+}
+
+@media (max-width: 800px) {
+  .portrait-image {
+    width: 90%;
+    height: 100%;
+  }
+}

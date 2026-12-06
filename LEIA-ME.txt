@@ -1,0 +1,24 @@
+PORTFOLIO RYAN SOARES
+
+COMO VISUALIZAR
+Requisitos: Node.js 20.19+ ou 22.12+.
+
+1. Instale as dependências: npm install
+   No PowerShell do Windows, use npm.cmd se a política bloquear npm.
+2. Inicie o servidor local: npm run dev.
+3. Abra o endereço indicado pelo Vite.
+
+Para gerar os arquivos de publicação, execute npm run build; para testá-los, use npm run preview.
+No PowerShell do Windows, prefixe esses comandos com npm.cmd se necessário.
+
+PERSONALIZACAO
+- A fotografia original fica em assets/foto-perfil.png.
+- O ícone da aba usa o logo em assets/ryan-soares-favicon.png.
+- A seção Sobre e as tecnologias refletem as informações cadastradas atualmente.
+- O projeto AIKO aparece em assets/aiko-local-mobile.jpg na seção de projetos.
+- A prévia em assets/aiko-preview-hover.mp4 toca ao passar o mouse; clicar no projeto fixa a prévia assets/aiko-preview-click.mp4. Sair sem fixar ou clicar fora restaura a imagem original.
+- A preferência de cookies opcionais fica salva neste navegador; não há cookies de análise ou publicidade ativos.
+- Os canais e o formulário de contato ainda não estão configurados.
+- A identidade visual está em editorial.css; as animações e interações ficam em script.js.
+
+O projeto é estático e não possui backend, banco de dados, painel administrativo, APIs ou autenticação.

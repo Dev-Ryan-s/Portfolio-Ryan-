@@ -1,0 +1,369 @@
+:root {
+  --motion-ease: cubic-bezier(.2, .75, .25, 1);
+  --bg: #080809;
+}
+
+body {
+  background-color: #080809;
+  background-image: none;
+}
+
+.header {
+  border-bottom: 0;
+  background-color: #080809;
+  backdrop-filter: none;
+}
+
+.hero {
+  border-bottom: 0;
+  background: transparent;
+}
+
+.skills,
+.contact {
+  border-top: 0;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.footer {
+  border-top: 0;
+}
+
+.progress {
+  height: 3px;
+  background: #5e0000;
+  box-shadow: 0 0 16px #5e000066;
+  transform-origin: left center;
+  will-change: width;
+}
+
+.header {
+  transition: background-color .35s ease, border-color .35s ease;
+}
+
+.nav-link {
+  transition: color .25s ease, transform .25s ease;
+}
+
+.nav-link:hover {
+  transform: translateY(-2px);
+}
+
+.hero {
+  isolation: isolate;
+}
+
+.portrait-wrap {
+  right: max(0%, calc((100% - 1500px) / 2));
+  width: 58%;
+  height: 97%;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.portrait-wrap::after {
+  position: absolute;
+  z-index: 2;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, transparent 0%, #08080926 44%, #080809 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.portrait-glow {
+  background: radial-gradient(ellipse, #5e000012 0, transparent 70%);
+  filter: blur(32px);
+  animation: glow-breathe 7s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+.portrait-image {
+  z-index: 1;
+  width: 94%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center 18%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 85%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 85%, transparent 100%);
+  mix-blend-mode: lighten;
+  transform:
+    translate3d(var(--photo-x, 0px), var(--photo-y, 0px), 0)
+    scale(var(--photo-scale, 1));
+  filter: blur(var(--photo-blur, 0px));
+  opacity: var(--photo-opacity, .98);
+  transform-origin: center 70%;
+  transition:
+    filter 1.15s var(--motion-ease),
+    opacity .2s linear,
+    transform .2s var(--motion-ease);
+  will-change: filter, opacity, transform;
+}
+
+.motion-ready .portrait-image:not(.is-sharp) {
+  filter: blur(24px);
+  opacity: 0;
+  transform: scale(.91);
+}
+
+.motion-ready .portrait-image.is-sharp {
+  filter: blur(var(--photo-blur, 0px));
+  opacity: var(--photo-opacity, .98);
+}
+
+.portrait-caption {
+  z-index: 3;
+  opacity: calc(1 - var(--photo-progress, 0) * 1.4);
+  transform: translateY(var(--caption-y, 0px));
+  transition: opacity .25s ease;
+}
+
+.hero-actions .outline-button,
+.contact .outline-button {
+  transform:
+    translate3d(var(--magnetic-x, 0px), var(--magnetic-y, 0px), 0);
+  transition:
+    transform .25s var(--motion-ease),
+    background-color .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+.outline-button b,
+.text-link span {
+  display: inline-block;
+  transition: transform .25s var(--motion-ease);
+}
+
+.outline-button:hover b {
+  transform: translate(3px, -3px);
+}
+
+.text-link:hover span {
+  transform: translateY(3px);
+}
+
+.outline-button:active {
+  transform: translate3d(var(--magnetic-x, 0px), var(--magnetic-y, 0px), 0) scale(.97);
+}
+
+.about,
+.skills,
+.projects,
+.contact {
+  position: relative;
+  isolation: isolate;
+}
+
+.about::before,
+.projects::before {
+  position: absolute;
+  z-index: -1;
+  top: 16%;
+  left: -12rem;
+  width: 25rem;
+  height: 25rem;
+  border-radius: 50%;
+  background: none;
+  content: "";
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.services > div {
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateZ(0);
+  transform-style: preserve-3d;
+  transition:
+    background-color .25s ease,
+    border-color .25s ease,
+    transform .25s var(--motion-ease);
+}
+
+.services > div:hover {
+  border-color: #5e000070;
+  background: linear-gradient(90deg, #5e000012, transparent 80%);
+}
+
+.services > div strong,
+.services > div small {
+  transform: translateZ(10px);
+}
+
+.skill {
+  position: relative;
+  overflow: hidden;
+  transform:
+    perspective(700px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(0);
+  transform-style: preserve-3d;
+  transition:
+    border-color .3s ease,
+    background-color .3s ease,
+    box-shadow .3s ease,
+    transform .3s var(--motion-ease);
+}
+
+.skill::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 0%), #5e000024, transparent 62%);
+  content: "";
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+
+.skill:hover {
+  border-color: #5e000099;
+  background: #5e000014;
+  box-shadow: 0 12px 32px #0005, 0 0 22px #5e000024;
+  transform:
+    perspective(700px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(-5px);
+}
+
+.skill:hover::before {
+  opacity: 1;
+}
+
+.project-empty {
+  position: relative;
+  overflow: hidden;
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s var(--motion-ease);
+}
+
+.project-empty::after {
+  position: absolute;
+  top: -50%;
+  left: -30%;
+  width: 28%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, #5e000012, transparent);
+  content: "";
+  transform: rotate(20deg);
+  transition: left .7s var(--motion-ease);
+  pointer-events: none;
+}
+
+.project-empty:hover {
+  transform: translateY(-3px);
+  border-color: #5e000070;
+  box-shadow: 0 16px 42px #0004, 0 0 25px #5e000014;
+}
+
+.project-empty:hover::after {
+  left: 110%;
+}
+
+.motion-ready .reveal:not(.visible) {
+  opacity: 0;
+  filter: blur(9px);
+  transform: translate3d(0, 34px, 0);
+}
+
+.motion-ready .reveal.visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal {
+  transition:
+    opacity .8s var(--motion-ease),
+    filter .8s var(--motion-ease),
+    transform .8s var(--motion-ease);
+}
+
+.delay-1 { transition-delay: .08s; }
+.delay-2 { transition-delay: .16s; }
+.delay-3 { transition-delay: .24s; }
+.delay-4 { transition-delay: .32s; }
+.delay-5 { transition-delay: .4s; }
+
+@keyframes glow-breathe {
+  from { opacity: .65; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+@media (max-width: 800px) {
+  .portrait-wrap {
+    right: -5%;
+    width: 63%;
+    height: 62%;
+    opacity: .7;
+    transform: none;
+  }
+
+  .portrait-image {
+    width: 98%;
+  }
+
+  .services > div:hover {
+    background: transparent;
+  }
+}
+
+@media (max-width: 560px) {
+  .portrait-wrap {
+    right: -17%;
+    width: 90%;
+    height: 40%;
+    opacity: .56;
+  }
+
+  .portrait-image {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 36%, #000 66%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, transparent 36%, #000 66%, #000 88%, transparent 100%);
+  }
+
+  .portrait-wrap::after {
+    inset: 0;
+    background: linear-gradient(180deg, #080809 0%, #08080955 15%, transparent 48%, #080809 100%);
+  }
+
+  .motion-ready .portrait-image:not(.is-sharp) {
+    filter: blur(16px);
+  }
+
+  .motion-ready .reveal:not(.visible) {
+    transform: translate3d(0, 20px, 0);
+  }
+
+  .services > div {
+    transform: none;
+  }
+
+  .skill {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .motion-ready .reveal,
+  .motion-ready .reveal:not(.visible),
+  .motion-ready .portrait-image:not(.is-sharp) {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
