@@ -284,7 +284,7 @@ if (aikoPreview) {
   });
 
   aikoProject.addEventListener("pointerenter", event => {
-    if (event.pointerType !== "mouse" || motionPreference.matches) return;
+    if (event.pointerType !== "mouse") return;
     isHovered = true;
     updateAikoPreview();
   });

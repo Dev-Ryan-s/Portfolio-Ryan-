@@ -795,12 +795,114 @@ main {
   letter-spacing: -.07em;
 }
 
+.project-feature-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 11px;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
 .project-feature-info > p {
   max-width: 350px;
   margin: 0;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.8;
+}
+
+.feira-screenshot {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 2.22 / 1;
+  background: #101010;
+}
+
+.feira-project-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.feira-project-link:focus-visible .feira-screenshot {
+  outline: 1px solid var(--red);
+  outline-offset: 3px;
+}
+
+.feira-screenshot::after {
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, #080809b8);
+  content: "";
+  pointer-events: none;
+}
+
+.feira-screenshot img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .35s ease, transform .8s var(--editorial-ease);
+}
+
+.feira-theme-light {
+  opacity: 0;
+}
+
+.feira-screenshot:hover .feira-theme-dark,
+.feira-project-link:focus-visible .feira-theme-dark {
+  opacity: 0;
+}
+
+.feira-screenshot:hover .feira-theme-light,
+.feira-project-link:focus-visible .feira-theme-light {
+  opacity: 1;
+}
+
+.feira-screenshot:hover img,
+.feira-project-link:focus-visible img {
+  transform: scale(1.025);
+}
+
+.feira-screenshot figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 18px;
+  bottom: 14px;
+  left: 18px;
+  color: #f5f2f2;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.feira-theme-label-light {
+  display: none;
+}
+
+.feira-screenshot:hover .feira-theme-label-dark,
+.feira-project-link:focus-visible .feira-theme-label-dark {
+  display: none;
+}
+
+.feira-screenshot:hover .feira-theme-label-light,
+.feira-project-link:focus-visible .feira-theme-label-light {
+  display: inline;
 }
 
 .contact {

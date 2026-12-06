@@ -16,7 +16,8 @@ PERSONALIZACAO
 - A fotografia original fica em assets/foto-perfil.png.
 - O ícone da aba usa o logo em assets/ryan-soares-favicon.png.
 - A seção Sobre e as tecnologias refletem as informações cadastradas atualmente.
-- O projeto AIKO aparece em assets/aiko-local-mobile.jpg na seção de projetos.
+- O projeto AIKO está em desenvolvimento; a prévia em assets/aiko-local-mobile.jpg troca para vídeo ao passar o mouse.
+- O projeto Feira em Dia abre https://feira-em-dia.onrender.com ao clicar no título ou na prévia, que alterna entre os temas escuro e claro ao passar o mouse.
 - A prévia em assets/aiko-preview-hover.mp4 toca ao passar o mouse; clicar no projeto fixa a prévia assets/aiko-preview-click.mp4. Sair sem fixar ou clicar fora restaura a imagem original.
 - A preferência de cookies opcionais fica salva neste navegador; não há cookies de análise ou publicidade ativos.
 - Os canais e o formulário de contato ainda não estão configurados.
